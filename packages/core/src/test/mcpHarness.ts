@@ -22,6 +22,10 @@ export interface McpHarnessOptions {
   tools?: CreateGtmMcpServerOptions["tools"];
   extraTools?: CreateGtmMcpServerOptions["extraTools"];
   runtime?: CreateGtmMcpServerOptions["runtime"];
+  /** Adviso switch GTM_MCP_ALLOW_WORKSPACE_DELETE; off by default. */
+  allowWorkspaceDelete?: boolean;
+  /** Adviso switch GTM_MCP_ALLOW_DEFAULT_WORKSPACE_WRITES; off by default. */
+  allowDefaultWorkspaceWrites?: boolean;
   /**
    * Protocol era the harness's Client negotiates.
    * - "legacy" (default): plain 2025 `initialize` handshake, no version negotiation.
@@ -62,11 +66,22 @@ export async function createHarness({
   tools,
   extraTools,
   runtime,
+  allowWorkspaceDelete,
+  // Upstream tests write to workspace 3 against a stub that lists no
+  // workspaces, so the Default Workspace guard is off unless a test asks for it.
+  allowDefaultWorkspaceWrites = true,
   era = "legacy",
 }: McpHarnessOptions = {}): Promise<McpHarness> {
   if (era === "modern") {
     const handler = createMcpHandler(() =>
-      createGtmMcpServer({ auth, tools, extraTools, runtime }),
+      createGtmMcpServer({
+        auth,
+        tools,
+        extraTools,
+        runtime,
+        allowWorkspaceDelete,
+        allowDefaultWorkspaceWrites,
+      }),
     );
     const client = new Client(
       { name: "mcp-harness-client", version: "0.0.0-test" },
@@ -91,7 +106,14 @@ export async function createHarness({
     };
   }
 
-  const server = createGtmMcpServer({ auth, tools, extraTools, runtime });
+  const server = createGtmMcpServer({
+    auth,
+    tools,
+    extraTools,
+    runtime,
+    allowWorkspaceDelete,
+    allowDefaultWorkspaceWrites,
+  });
   const client = new Client({
     name: "mcp-harness-client",
     version: "0.0.0-test",

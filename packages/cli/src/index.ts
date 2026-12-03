@@ -7,6 +7,8 @@ import {
   LocalGtmRequestScheduler,
   GTM_DEFAULT_REQUEST_INTERVAL_MS,
   GTM_DEFAULT_REQUEST_MAX_PENDING,
+  isDefaultWorkspaceWritesAllowed,
+  isWorkspaceDeleteEnabled,
   resolveAuthMode,
   setLogSink,
 } from "google-tag-manager-mcp-core";
@@ -47,6 +49,12 @@ function main(): void {
           enabled: process.env.GTM_SNAPSHOT_CACHE_ENABLED !== "false",
           scheduler,
         }),
+        // Adviso: guarded deletion inside workspaces, off unless set to "true".
+        allowWorkspaceDelete: isWorkspaceDeleteEnabled(process.env),
+        // Adviso: Default Workspace writes refused unless set to "true".
+        allowDefaultWorkspaceWrites: isDefaultWorkspaceWritesAllowed(
+          process.env,
+        ),
         serverInfo: { name: PACKAGE_NAME, version: PACKAGE_VERSION },
       }),
     {

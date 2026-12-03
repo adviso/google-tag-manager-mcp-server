@@ -55,12 +55,12 @@ export class GoogleTagManagerMCPServer extends McpAgent<
     }));
 
     // `agents` connects `this.server` only after `init()` resolves, so it can
-    // still be swapped for one that carries the old-host instructions.
-    const serverOptions = hostNoticeServerOptions(this.env);
-
-    if (serverOptions) {
-      this.server = new McpServer({ ...SERVER_INFO }, serverOptions);
-    }
+    // still be swapped for one that carries the instructions (Adviso
+    // convention, plus the old-host notice there).
+    this.server = new McpServer(
+      { ...SERVER_INFO },
+      hostNoticeServerOptions(this.env),
+    );
 
     // Type-only bridge, no runtime change: McpAgent is feature-frozen on SDK
     // v1, so `this.server` is a v1 `McpServer`, while core and

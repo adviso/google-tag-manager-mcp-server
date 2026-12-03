@@ -9,6 +9,16 @@ export interface GtmAuthProvider {
 export type GtmToolContext = {
   auth: GtmAuthProvider;
   runtime?: GtmRuntime;
+  /**
+   * Adviso: allows 'remove' of workspace entities and 'deleted' in bulkUpdate,
+   * with guards. Hosts set it from GTM_MCP_ALLOW_WORKSPACE_DELETE. Off by default.
+   */
+  allowWorkspaceDelete?: boolean;
+  /**
+   * Adviso: allows writes to the Default Workspace, which are refused
+   * otherwise. Hosts set it from GTM_MCP_ALLOW_DEFAULT_WORKSPACE_WRITES.
+   */
+  allowDefaultWorkspaceWrites?: boolean;
 };
 
 export type GtmToolRegistration = (

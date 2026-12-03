@@ -105,7 +105,7 @@
     "name": "gtm_auth_status"
   },
   {
-    "description": "Performs all built-in variable operations: create, list, revert. The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs all built-in variable operations: create, list, revert. The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -170,7 +170,7 @@
     "name": "gtm_built_in_variable"
   },
   {
-    "description": "Performs all client operations: create, get, list, update, revert. The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs all client operations: create, get, list, update, revert. The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$defs": {
         "__schema0": {
@@ -649,7 +649,7 @@
     "name": "gtm_environment"
   },
   {
-    "description": "Performs all folder operations: create, get, list, update, revert, entities, moveEntitiesToFolder. The 'list' action returns up to 50 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs all folder operations: create, get, list, update, revert, entities, moveEntitiesToFolder. The 'list' action returns up to 50 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -750,7 +750,7 @@
     "name": "gtm_folder"
   },
   {
-    "description": "Performs all Google tag config operations: create, get, list, update. The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs all Google tag config operations: create, get, list, update. The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$defs": {
         "__schema0": {
@@ -892,7 +892,7 @@
     "name": "gtm_guide"
   },
   {
-    "description": "Performs all GTM tag operations: create, get, list, update, revert. The 'list' action returns up to 20 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs all GTM tag operations: create, get, list, update, revert. The 'list' action returns up to 20 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$defs": {
         "__schema0": {
@@ -1132,7 +1132,7 @@
     "name": "gtm_tag"
   },
   {
-    "description": "Performs all GTM custom template operations: create, get, list, update, revert, importFromGallery. 'importFromGallery' adds a Community Template Gallery template (github.com/<galleryOwner>/<galleryRepository>) to the workspace; the template must support the container's type (web or server). The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs all GTM custom template operations: create, get, list, update, revert, importFromGallery. 'importFromGallery' adds a Community Template Gallery template (github.com/<galleryOwner>/<galleryRepository>) to the workspace; the template must support the container's type (web or server). The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
@@ -1265,7 +1265,7 @@
     "name": "gtm_template"
   },
   {
-    "description": "Performs all GTM transformation operations: create, get, list, update, revert. The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs all GTM transformation operations: create, get, list, update, revert. The 'list' action returns up to itemsPerPage items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$defs": {
         "__schema0": {
@@ -1395,7 +1395,7 @@
     "name": "gtm_transformation"
   },
   {
-    "description": "Performs all GTM trigger operations: create, get, list, update, revert. The 'list' action returns up to 20 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs all GTM trigger operations: create, get, list, update, revert. The 'list' action returns up to 20 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$defs": {
         "__schema0": {
@@ -1667,7 +1667,7 @@
     "name": "gtm_trigger"
   },
   {
-    "description": "Performs all GTM variable operations: create, get, list, update, revert. The 'list' action returns up to 20 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs all GTM variable operations: create, get, list, update, revert. The 'list' action returns up to 20 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$defs": {
         "__schema0": {
@@ -3129,7 +3129,7 @@
     "name": "gtm_version_header"
   },
   {
-    "description": "Performs various workspace operations including create, get, list, update, createVersion, getStatus, sync, quickPreview, resolveConflict, and bulkUpdate actions. 'bulkUpdate' applies several entity changes atomically in one call. The 'list' action returns up to 50 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs various workspace operations including create, get, list, update, getStatus, sync, quickPreview, resolveConflict, and bulkUpdate actions. 'bulkUpdate' applies several entity changes atomically in one call. The 'list' action returns up to 50 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$defs": {
         "GtmEntity": {
@@ -4160,13 +4160,12 @@
           "type": "string"
         },
         "action": {
-          "description": "The operation to perform. Must be one of: 'create', 'get', 'list', 'update', 'createVersion', 'getStatus', 'sync', 'quickPreview', 'resolveConflict', 'bulkUpdate'.",
+          "description": "The operation to perform. Must be one of: 'create', 'get', 'list', 'update', 'getStatus', 'sync', 'quickPreview', 'resolveConflict', 'bulkUpdate'.",
           "enum": [
             "create",
             "get",
             "list",
             "update",
-            "createVersion",
             "getStatus",
             "sync",
             "quickPreview",
@@ -4262,7 +4261,7 @@
     "name": "gtm_workspace"
   },
   {
-    "description": "Performs various zone operations including create, get, list, update, and revert actions. The 'list' action returns up to 20 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI.",
+    "description": "Performs various zone operations including create, get, list, update, and revert actions. The 'list' action returns up to 20 items per page. Destructive actions are disabled in this Adviso build: ask the user to do them in the GTM UI. Never write in the Default Workspace: create a dedicated workspace per change.",
     "inputSchema": {
       "$defs": {
         "__schema0": {
