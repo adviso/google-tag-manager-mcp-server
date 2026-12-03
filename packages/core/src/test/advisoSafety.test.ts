@@ -72,6 +72,23 @@ describe("Adviso safety policy", () => {
     expect(account.inputSchema.properties.action.enum).toEqual(["get", "list"]);
   });
 
+  it("does not let the workspace tool create versions", async () => {
+    const workspace = tools.find((t) => t.name === "gtm_workspace") as any;
+    expect(workspace.inputSchema.properties.action.enum).not.toContain(
+      "createVersion",
+    );
+    expect(workspace.inputSchema.properties.action.enum).toContain("create");
+
+    const res = await call("gtm_workspace", {
+      action: "createVersion",
+      accountId: "1",
+      containerId: "2",
+      workspaceId: "3",
+    });
+    expect(res.isError).toBe(true);
+    expect(api.calls).toHaveLength(0);
+  });
+
   it("does not offer the 'deleted' status in workspace bulkUpdate", () => {
     const workspace = tools.find((t) => t.name === "gtm_workspace") as any;
     const statuses =

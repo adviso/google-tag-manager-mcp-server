@@ -76,6 +76,16 @@ Expires within the hour and is not refreshed — debugging only.
 
 Optionally, `GTM_SCOPES` overrides the requested scopes (space or comma separated). The default set covers everything the tools do, from reading containers to publishing versions.
 
+## Deleting entities in a workspace (Adviso build)
+
+Deletion is off by default. Set `GTM_MCP_ALLOW_WORKSPACE_DELETE=true` (CLI environment, or a var of the worker) to allow `remove` on `gtm_tag`, `gtm_trigger`, `gtm_variable`, `gtm_folder`, `gtm_template`, `gtm_client`, `gtm_transformation`, `gtm_zone` and `gtm_built_in_variable`, and the `deleted` change status in `gtm_workspace` `bulkUpdate`. Each deletion needs a numeric workspace ID and the entity's current fingerprint, is refused while another entity still uses it, and returns the full JSON of the deleted entity. Deletions stay in the workspace until a version is published, and `revert` undoes them. Accounts, containers, workspaces, versions and environments cannot be deleted, and nothing can be published. Remove the variable (or set it to anything but `true`) to turn the feature off.
+
+## Default Workspace (Adviso build)
+
+Writes to the Default Workspace are refused: `create`, `update`, `remove`, `revert` and the other write actions of `gtm_tag`, `gtm_trigger`, `gtm_variable`, `gtm_folder`, `gtm_template`, `gtm_client`, `gtm_transformation`, `gtm_zone`, `gtm_built_in_variable` and `gtm_gtag_config`, and `bulkUpdate` and `resolveConflict` of `gtm_workspace`. Reads (`get`, `list`, `getStatus`, `quickPreview`) still work there. The server finds the Default Workspace with a workspace list on first use of a container (by name, or the lowest ID if it was renamed) and caches its ID. Set `GTM_MCP_ALLOW_DEFAULT_WORKSPACE_WRITES=true` to lift the block.
+
+With deletion on, every `remove` needs `confirmName`, the exact name of the entity, and every `deleted` change of `bulkUpdate` needs a `confirmName` on its change item. A missing or different name is refused.
+
 ## List caching
 
 The CLI caches tag, trigger, and variable lists for 30 seconds by default. Set `GTM_SNAPSHOT_CACHE_ENABLED=false` in the MCP server's environment to disable caching. Changes made in the GTM UI can remain invisible until expiry; `fresh: true` forces a new list scan. Resource `get` calls always reach Google.

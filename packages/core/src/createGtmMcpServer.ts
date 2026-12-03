@@ -8,6 +8,7 @@ import { GtmToolContext, GtmToolRegistration } from "./types/index.js";
 import { PACKAGE_VERSION } from "./version.js";
 import { getServerGtmRuntime } from "./utils/createGtmRuntime.js";
 import { withSafetyPolicy } from "./adviso/safetyPolicy.js";
+import { withAdvisoInstructions } from "./adviso/instructions.js";
 
 export type CreateGtmMcpServerOptions = GtmToolContext & {
   serverInfo?: Partial<Implementation>;
@@ -26,7 +27,12 @@ export function registerGtmTools(
 ): McpServer {
   const runtime = context.runtime ?? getServerGtmRuntime(server);
   // Adviso: every tool goes through the safety policy (no destructive actions).
-  const guarded = withSafetyPolicy(server);
+  const guarded = withSafetyPolicy(server, {
+    auth: context.auth,
+    runtime,
+    allowWorkspaceDelete: context.allowWorkspaceDelete,
+    allowDefaultWorkspaceWrites: context.allowDefaultWorkspaceWrites,
+  });
   registrations.forEach((register) =>
     register(guarded, { ...context, runtime }),
   );
@@ -36,6 +42,8 @@ export function registerGtmTools(
 export function createGtmMcpServer({
   auth,
   runtime,
+  allowWorkspaceDelete,
+  allowDefaultWorkspaceWrites,
   serverInfo,
   tools = defaultTools,
   extraTools = [],
@@ -47,8 +55,15 @@ export function createGtmMcpServer({
       version: PACKAGE_VERSION,
       ...serverInfo,
     },
-    serverOptions,
+    {
+      ...serverOptions,
+      instructions: withAdvisoInstructions(serverOptions?.instructions),
+    },
   );
 
-  return registerGtmTools(server, { auth, runtime }, [...tools, ...extraTools]);
+  return registerGtmTools(
+    server,
+    { auth, runtime, allowWorkspaceDelete, allowDefaultWorkspaceWrites },
+    [...tools, ...extraTools],
+  );
 }

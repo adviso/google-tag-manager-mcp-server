@@ -2,6 +2,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { McpServer as McpServerV1 } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { McpServer } from "@modelcontextprotocol/server";
+import { ADVISO_INSTRUCTIONS } from "google-tag-manager-mcp-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   CUTOVER_AT,
@@ -29,8 +30,13 @@ vi.mock("cloudflare:workers", () => ({ WorkerEntrypoint: class {} }));
 const { default: worker, GoogleTagManagerMCPServer } = await import("../index");
 
 // Literal, so a clock bug in hostNoticeInstructions() can't hide behind itself.
-const BEFORE_INSTRUCTIONS = `Tell the user this once per conversation: ${HOST_NOTICE}`;
-const AFTER_INSTRUCTIONS = `Tell the user this before anything else: ${SHUTDOWN_NOTICE}`;
+// Adviso: the communication convention always comes first.
+const BEFORE_INSTRUCTIONS = `${ADVISO_INSTRUCTIONS}
+
+Tell the user this once per conversation: ${HOST_NOTICE}`;
+const AFTER_INSTRUCTIONS = `${ADVISO_INSTRUCTIONS}
+
+Tell the user this before anything else: ${SHUTDOWN_NOTICE}`;
 
 const REDIRECT_URI = "http://127.0.0.1:4305/oauth/callback";
 // Public clients must use PKCE.
@@ -396,16 +402,16 @@ describe("before the cutover", () => {
     expect(googleCalls()).toContain("https://oauth2.googleapis.com/tokeninfo");
   });
 
-  it("leaves the .io deployment alone", async () => {
+  it("gives the .io deployment only the Adviso instructions", async () => {
     const env = newDeployment();
     const { access_token } = await signIn(env);
 
-    expect(
-      (await initialize(env, access_token)).result?.instructions,
-    ).toBeUndefined();
-    expect(
-      (await discover(env, access_token)).result?.instructions,
-    ).toBeUndefined();
+    expect((await initialize(env, access_token)).result?.instructions).toBe(
+      ADVISO_INSTRUCTIONS,
+    );
+    expect((await discover(env, access_token)).result?.instructions).toBe(
+      ADVISO_INSTRUCTIONS,
+    );
 
     const { result } = await callTool(env, access_token, "gtm_auth_status");
 
@@ -815,12 +821,12 @@ describe("/sse, through the real init()", () => {
     }
   });
 
-  it("leaves the .io deployment alone", async () => {
+  it("gives the .io deployment only the Adviso instructions", async () => {
     vi.useFakeTimers({ now: CUTOVER_AT - 3_600_000, toFake: ["Date"] });
     const client = await connectSse(newDeployment());
 
     try {
-      expect(client.getInstructions()).toBeUndefined();
+      expect(client.getInstructions()).toBe(ADVISO_INSTRUCTIONS);
 
       const result = await client.callTool({
         name: "gtm_auth_status",

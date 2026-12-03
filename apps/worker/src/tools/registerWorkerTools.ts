@@ -2,7 +2,10 @@ import type { OAuthHelpers } from "@cloudflare/workers-oauth-provider";
 import type { McpServer } from "@modelcontextprotocol/server";
 import {
   type GtmAuthProvider,
+  isDefaultWorkspaceWritesAllowed,
+  isWorkspaceDeleteEnabled,
   registerGtmTools,
+  withAdvisoInstructions,
 } from "google-tag-manager-mcp-core";
 import { createHostedGtmRuntime } from "../createHostedGtmRuntime";
 import { McpAgentPropsModel } from "../models/McpAgentModel";
@@ -15,14 +18,14 @@ import { removeMCPServerData } from "./removeMCPServerData";
 
 /**
  * Constructor options for the `McpServer` of either route (`/mcp` and `/sse`):
- * the old host's server carries the notice in its `instructions`.
+ * always the Adviso communication convention, plus the notice on the old host.
  */
-export function hostNoticeServerOptions(
-  env: Env,
-): { instructions: string } | undefined {
-  return showsHostNotice(env)
-    ? { instructions: hostNoticeInstructions() }
-    : undefined;
+export function hostNoticeServerOptions(env: Env): { instructions: string } {
+  return {
+    instructions: withAdvisoInstructions(
+      showsHostNotice(env) ? hostNoticeInstructions() : undefined,
+    ),
+  };
 }
 
 /**
@@ -47,7 +50,19 @@ export function registerWorkerTools(
   const target = oldHost ? withHostNotice(server) : server;
 
   const runtime = createHostedGtmRuntime(env, props);
-  registerGtmTools(target, { auth, runtime });
+  registerGtmTools(target, {
+    auth,
+    runtime,
+    // Adviso: guarded deletion inside workspaces, a var so it can be turned
+    // off without a code change.
+    allowWorkspaceDelete: isWorkspaceDeleteEnabled(
+      env as unknown as Record<string, string | undefined>,
+    ),
+    // Adviso: Default Workspace writes refused unless the var is "true".
+    allowDefaultWorkspaceWrites: isDefaultWorkspaceWritesAllowed(
+      env as unknown as Record<string, string | undefined>,
+    ),
+  });
   removeMCPServerData(target, {
     props,
     oauth,
